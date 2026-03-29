@@ -1,0 +1,80 @@
+{
+  "name": "explain-code-simply",
+  "publisher": "Payal Lenka",
+  "displayName": "Explain Code Simply",
+  "description": "Explain selected code using Gemini AI via a secure backend.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/explain-code-simply"
+  },
+  "license": "MIT",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": ">=1.70.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:extension.explainCode"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "extension.explainCode",
+        "title": "Explain Code Simply"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "extension.explainCode",
+          "when": "editorHasSelection",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "type": "object",
+      "title": "Explain Code Simply Settings",
+      "properties": {
+        "explainCodeSimply.backendUrl": {
+          "type": "string",
+          "default": "https://explain-code-vs-code-extention-back.vercel.app/explain",
+          "description": "The backend URL for code explanation requests."
+        },
+        "explainCodeSimply.defaultStyle": {
+          "type": "string",
+          "default": "deepdive",
+          "enum": [
+            "summary",
+            "step",
+            "deepdive",
+            "issues"
+          ],
+          "description": "Default output style for explanations."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.70.0",
+    "eslint": "^8.0.0",
+    "typescript": "^4.7.0"
+  },
+  "dependencies": {
+    "highlight": "^0.2.4",
+    "highlight.js": "^11.11.1",
+    "marked": "^17.0.5"
+  }
+}
