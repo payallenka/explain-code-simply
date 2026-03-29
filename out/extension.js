@@ -22,14 +22,10 @@ var __importStar = (this && this.__importStar) || function (mod) {
     __setModuleDefault(result, mod);
     return result;
 };
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.deactivate = exports.activate = void 0;
 const vscode = __importStar(require("vscode"));
 const marked_1 = require("marked");
-const highlight_js_1 = __importDefault(require("highlight.js"));
 function activate(context) {
     let disposable = vscode.commands.registerCommand("extension.explainCode", async () => {
         const editor = vscode.window.activeTextEditor;
@@ -80,20 +76,11 @@ function activate(context) {
             });
             const data = (await res.json());
             const panel = vscode.window.createWebviewPanel("explanation", "Code Explanation", vscode.ViewColumn.Beside, {});
-            // Configure marked to use highlight.js for code blocks
-            marked_1.marked.setOptions({
-                highlight: function (code, lang) {
-                    if (lang && highlight_js_1.default.getLanguage(lang)) {
-                        return highlight_js_1.default.highlight(code, { language: lang }).value;
-                    }
-                    return highlight_js_1.default.highlightAuto(code).value;
-                }
-            });
+            // Convert markdown to HTML using marked
             const htmlContent = marked_1.marked.parse(data.explanation);
             panel.webview.html = `
           <html>
           <head>
-            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
             <style>
               body { font-family: 'Segoe UI', Arial, sans-serif; padding: 2em; background: #181818; color: #e0e0e0; }
               h1, h2, h3, h4 { color: #ffb300; margin-top: 1.5em; }
@@ -102,9 +89,9 @@ function activate(context) {
               h3 { font-size: 1.2em; }
               h4 { font-size: 1em; }
               p, ul, ol, li { font-size: 1.08em; line-height: 1.7; }
-              pre { background: #23272e; color: #e0e0e0; border-radius: 6px; padding: 1em 1.5em; font-size: 1.08em; overflow-x: auto; margin: 1.5em 0; }
-              code { background: #23272e; color: #ffeb3b; border-radius: 4px; padding: 2px 6px; font-size: 1em; }
-              pre code { background: none; color: inherit; padding: 0; font-size: 1em; }
+              pre, code { background: #23272e; color: #e0e0e0; border-radius: 6px; padding: 0.5em 1em; font-size: 1em; }
+              pre { overflow-x: auto; margin: 1em 0; }
+              code { font-size: 1em; }
               details { margin-bottom: 1em; background: #23272e; border-radius: 6px; padding: 0.5em 1em; }
               summary { font-weight: bold; cursor: pointer; color: #4fc3f7; }
               blockquote { border-left: 4px solid #ffb300; margin: 1em 0; padding-left: 1em; color: #ffd54f; background: #23272e; }
